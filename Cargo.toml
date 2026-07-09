@@ -1,0 +1,15 @@
+[package]
+name = "how"
+version = "0.1.0"
+edition = "2021"
+description = "how did I get this again?"
+license = "GPL-3.0-only"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.0", features = ["derive"] }
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
+tempfile = "3.10"

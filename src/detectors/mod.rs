@@ -1,0 +1,11 @@
+pub mod apt;
+pub mod brew;
+pub mod cargo;
+pub mod flatpak;
+pub mod manual;
+pub mod nix;
+pub mod npm;
+pub mod pacman;
+pub mod pip;
+pub mod rpm;
+pub mod snap;

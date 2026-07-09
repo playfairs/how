@@ -1,0 +1,99 @@
+= how
+
+how is a Rust CLI that discovers how a filesystem path was installed.
+It accepts exactly one path and reports the likely installation method, package name, version, and the original installation location.
+
+== Overview
+
+how resolves the supplied path, canonicalizes it, and checks a fixed detection pipeline:
+
+. Nix
+. Homebrew
+. Cargo
+. pip
+. npm
+. apt
+. pacman
+. rpm
+. Flatpak
+. Snap
+. Manual
+
+The first successful match wins.
+
+== Installation
+
+Install with Cargo:
+
+[source,shell]
+----
+cargo install --path .
+----
+
+== Usage
+
+[source,shell]
+----
+how <path>
+----
+
+Examples:
+
+[source,shell]
+----
+how /usr/bin/git
+how ~/.cargo/bin/bat
+how /Applications/Firefox.app
+----
+
+== Supported package managers
+
+The current detector covers:
+
+* Nix
+* Homebrew
+* Cargo
+* pip
+* npm
+* apt
+* pacman
+* rpm
+* Flatpak
+* Snap
+* Manual fallback
+
+== Development with Nix
+
+To enter the development shell:
+
+[source,shell]
+----
+nix develop
+----
+
+== Development with Crane
+
+The flake uses Crane to build the package, run checks, and provide a Rust development shell.
+
+== Development with Just
+
+Useful commands:
+
+[source,shell]
+----
+just build
+just check
+just fmt
+just lint
+just test
+just run -- /path/to/file
+just watch
+----
+
+== License
+
+This project is licensed under the GNU General Public License v3.0 only.
+
+== Contributing
+
+Contributions are welcome. Please keep changes focused, keep documentation in AsciiDoc, and ensure the Rust code remains free of comments and placeholders.
